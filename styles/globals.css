@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #f7f7f4;
+}
+
+body {
+  background-color: var(--bg-color);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* This is the magic blend mode for the text window */
+.mask-container {
+  mix-blend-mode: screen;
+}
+:root {
+  --refreshing-white: #f7f7f4;
+  --midnight-blue: #0b0e14;
+}
+
+/* The circular mask for the White -> Dark Blue transition */
+.ink-bleed-mask {
+  position: absolute;
+  inset: 0;
+  background-color: var(--midnight-blue);
+  z-index: -1;
+}
+
+/* Glassmorphism for cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Ensure the main content doesn't block mouse interaction with 3D */
+.pointer-none { pointer-events: none; }
+.pointer-auto { pointer-events: auto !important; }
+
+/* Mobile: Same design aesthetic, mobile-optimized sizing */
+@media (max-width: 768px) {
+  /* Keep 3D scene at full size - don't scale */
+  canvas {
+    opacity: 0.8;
+    transform: none;
+  }
+  
+  /* Center scroll arrow on mobile */
+  .fixed.bottom-10.left-10 {
+    left: 50% !important;
+    transform: translateX(-50%);
+  }
+  
+  /* Philosophy section: fit on one screen */
+  .py-32 {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  .mb-24 {
+    margin-bottom: 2rem;
+  }
+  
+  .mb-16 {
+    margin-bottom: 1rem;
+  }
+  
+  .text-6xl {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  
+  .text-8xl {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+  
+  .p-12 {
+    padding: 1.5rem;
+  }
+  
+  /* Keep grid 2-column but allow wrapping */
+  .grid.md\:grid-cols-2 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  /* Optimize button padding */
+  .px-20 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  
+  .py-8 {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  
+  /* Adjust stage panel sizes - smaller for mobile */
+  .w-\[50vw\] {
+    width: 85vw !important;
+  }
+  
+  .h-\[60vh\] {
+    height: 45vh !important;
+  }
+  
+  /* Video: square and centered on mobile */
+  .h-\[200vh\] .absolute.ml-10 {
+    margin-left: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+  
+  .h-\[200vh\] video {
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+  }
+  
+  /* Footer stacks on very small screens */
+  @media (max-width: 640px) {
+    .flex.justify-between {
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+    }
+  }
+  
+  /* Whitespace handling for headlines */
+  .whitespace-nowrap {
+    white-space: normal;
+  }
+}
